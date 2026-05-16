@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ea580c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
   <meta property="og:title" content="Kitchen Clanker — Recipes">
   <meta property="og:type" content="website">
+  <meta name="description" content="Your personal AI-generated recipe collection">
+  <meta property="og:description" content="Your personal AI-generated recipe collection">
   <title>Kitchen Clanker — Recipes</title>
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -14,12 +18,22 @@ main{max-width:680px;margin:0 auto;padding:16px}
 a{color:inherit;text-decoration:none}
 .site-title{font-size:22px;font-weight:700;margin-bottom:20px;color:#ea580c}
 .back{display:inline-block;color:#ea580c;font-weight:600;margin-bottom:12px;font-size:15px}
+.recipe-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.recipe-header h1{flex:1;margin-bottom:0}
 h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
 .meta{color:#666;font-size:14px;margin-bottom:4px}
-.nutrition{color:#888;font-size:13px;margin-bottom:16px}
+.nutrition{color:#888;font-size:13px;margin-bottom:12px}
 .fav{color:#f59e0b}
 .empty{color:#888;text-align:center;padding:48px 0}
-.card-date{font-size:12px;color:#aaa;margin-top:4px}
+.share-btn{padding:6px 14px;border:1px solid #ece8e0;border-radius:20px;
+           background:#fff;color:#555;font-size:13px;font-weight:500;cursor:pointer;
+           transition:background .15s,color .15s,border-color .15s;flex-shrink:0;margin-top:4px}
+.share-btn:hover{background:#fdf5ee;border-color:#ea580c;color:#ea580c}
+.jump-link{display:inline-block;color:#ea580c;font-size:13px;margin-bottom:16px;
+           font-weight:500;opacity:.75}
+.jump-link:hover{opacity:1;text-decoration:underline}
+.step-progress{font-size:13px;color:#888;margin-bottom:10px;font-weight:500;transition:color .3s}
+.step-progress.all-done{color:#22c55e}
 .controls{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
 .search-bar{width:100%;padding:10px 14px;border:1px solid #ece8e0;border-radius:10px;
             font-size:16px;background:#fff;color:#1a1a1a;outline:none}
@@ -38,6 +52,15 @@ h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
       display:block;transition:background .15s}
 .card:active,.card:hover{background:#fdf5ee}
 .card-title{font-size:18px;font-weight:600;margin-bottom:4px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;
+             margin-top:8px;gap:8px;flex-wrap:wrap}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.card-tag{background:#fde8d8;color:#ea580c;border-radius:12px;
+          padding:2px 8px;font-size:12px;font-weight:500}
+.card-tag-more{background:#f0ece5;color:#999}
+.card-meta-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.card-rating{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.card-date{font-size:12px;color:#aaa}
 .no-results{color:#aaa;text-align:center;padding:32px 0;font-size:15px;display:none}
 section{margin-bottom:28px}
 h2{font-size:17px;font-weight:700;color:#ea580c;text-transform:uppercase;
@@ -58,10 +81,10 @@ ol.instructions li::before{content:counter(step);
     background:#ea580c;color:#fff;border-radius:50%;
     width:28px;height:28px;flex-shrink:0;display:flex;
     align-items:center;justify-content:center;font-weight:700;font-size:13px;
-    margin-top:2px}
+    margin-top:2px;transition:background .2s}
 ol.instructions li span{flex:1}
 ol.instructions li.done span{text-decoration:line-through;color:#aaa}
-ol.instructions li.done::before{background:#aaa}
+ol.instructions li.done::before{background:#bbb}
 .notes{background:#fffbf0;border-left:3px solid #f59e0b;
        padding:12px 14px;border-radius:0 8px 8px 0;
        font-size:15px;color:#555;white-space:pre-wrap}
@@ -78,8 +101,13 @@ ol.instructions li.done::before{background:#aaa}
   .card{background:#252320;border-color:#3a3834;box-shadow:0 1px 4px rgba(0,0,0,.3)}
   .card:hover,.card:active{background:#2f2c28}
   .meta,.nutrition{color:#999}
+  .card-tag{background:#3a1a00}
+  .card-tag-more{background:#2e2c28;color:#666}
   .card-date{color:#666}
   .empty,.no-results{color:#666}
+  .share-btn{background:#2a2826;border-color:#3a3834;color:#bbb}
+  .share-btn:hover{background:#3a3028;border-color:#ea580c;color:#ea580c}
+  .step-progress{color:#666}
   ul.ingredients li{border-bottom-color:#2e2c28}
   ol.instructions li{border-bottom-color:#2e2c28}
   h2{border-bottom-color:#3a1a00}
@@ -88,13 +116,13 @@ ol.instructions li.done::before{background:#aaa}
   .recipe-count{color:#555}
 }
 @media print{
-  .controls,.back{display:none}
+  .controls,.back,.share-btn,.jump-link,.step-progress{display:none}
   body{background:#fff;color:#000}
   .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
   ul.ingredients input[type=checkbox]{display:none}
   ul.ingredients label{gap:0}
   h2{color:#000;border-bottom-color:#ddd}
-  .tag{background:#eee;color:#000}
+  .tag,.card-tag{background:#eee;color:#000}
 }
   </style>
   <script>
@@ -113,6 +141,7 @@ ol.instructions li.done::before{background:#aaa}
       var q=(searchEl?searchEl.value:'').toLowerCase();
       var sorted=cards.slice().sort(function(a,b){
         if(sortOrder==='az')return a.dataset.title.localeCompare(b.dataset.title);
+        if(sortOrder==='rating')return parseInt(b.dataset.rating||0)-parseInt(a.dataset.rating||0);
         return parseInt(b.dataset.date||0)-parseInt(a.dataset.date||0);
       });
       sorted.forEach(function(c){list.appendChild(c);});
@@ -149,6 +178,11 @@ ol.instructions li.done::before{background:#aaa}
         render();
       });
     });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='/'&&searchEl&&document.activeElement!==searchEl){
+        e.preventDefault();searchEl.focus();
+      }
+    });
     render();
   });
 })();
@@ -156,4 +190,4 @@ ol.instructions li.done::before{background:#aaa}
 </head>
 <body><main>
 <div class="site-title">🍳 Kitchen Clanker</div>
-<div class="controls"><input type="search" id="search" class="search-bar" placeholder="Search recipes…" autocomplete="off"><div class="filter-row"><button class="filter-btn" id="favBtn">★ Favorites</button><button class="filter-btn sort-btn active" data-sort="date">Newest</button><button class="filter-btn sort-btn" data-sort="az">A–Z</button><span class="recipe-count" id="recipeCount"></span></div></div><div class="recipe-list"><a class="card" href="recipe-7523fd83-1e50-4b94-b4b6-55ae35b88ce8.html" data-title="Tofu Scaloppine al Burro e Aglio con Riso Profumato" data-tags="[]" data-fav="0" data-date="1778536600"><div class="card-title">Tofu Scaloppine al Burro e Aglio con Riso Profumato</div><p class="card-date">Saved May 11, 2026</p></a><a class="card" href="recipe-0a4aa390-1016-40f5-93b8-e2f18c097143.html" data-title="Garlic Butter Soy Tofu with Jasmine Rice" data-tags="[]" data-fav="0" data-date="1778536553"><div class="card-title">Garlic Butter Soy Tofu with Jasmine Rice</div><p class="card-date">Saved May 11, 2026</p></a></div><p class="no-results" id="noResults">No recipes match your filters.</p></main></body></html>
+<div class="controls"><input type="search" id="search" class="search-bar" placeholder="Search recipes… (or press /)" autocomplete="off"><div class="filter-row"><button class="filter-btn" id="favBtn">★ Favorites</button><button class="filter-btn sort-btn active" data-sort="date">Newest</button><button class="filter-btn sort-btn" data-sort="az">A–Z</button><button class="filter-btn sort-btn" data-sort="rating">Top Rated</button><span class="recipe-count" id="recipeCount"></span></div></div><div class="recipe-list"><a class="card" href="recipe-7523fd83-1e50-4b94-b4b6-55ae35b88ce8.html" data-title="Tofu Scaloppine al Burro e Aglio con Riso Profumato" data-tags="[]" data-fav="0" data-date="1778536600" data-rating="0"><div class="card-title">Tofu Scaloppine al Burro e Aglio con Riso Profumato</div><div class="card-bottom"><div class="card-tags"></div><div class="card-meta-right"><span class="card-date">May 11, 2026</span></div></div></a><a class="card" href="recipe-0a4aa390-1016-40f5-93b8-e2f18c097143.html" data-title="Garlic Butter Soy Tofu with Jasmine Rice" data-tags="[]" data-fav="0" data-date="1778536553" data-rating="0"><div class="card-title">Garlic Butter Soy Tofu with Jasmine Rice</div><div class="card-bottom"><div class="card-tags"></div><div class="card-meta-right"><span class="card-date">May 11, 2026</span></div></div></a></div><p class="no-results" id="noResults">No recipes match your filters.</p></main></body></html>
