@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen Clanker — Recipes</title>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+     background:#faf8f5;color:#1a1a1a;font-size:16px;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:16px}
+a{color:inherit;text-decoration:none}
+.site-title{display:block;font-size:22px;font-weight:700;margin-bottom:20px;color:#ea580c}
+.back{display:inline-block;color:#ea580c;font-weight:600;margin-bottom:12px;font-size:15px}
+h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.meta{color:#666;font-size:14px;margin-bottom:4px}
+.nutrition{color:#888;font-size:13px;margin-bottom:16px}
+.fav{color:#f59e0b}
+.empty{color:#888;text-align:center;padding:48px 0}
+.recipe-list{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;
+      box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #ece8e0;
+      display:block;transition:background .15s}
+.card:active,.card:hover{background:#fdf5ee}
+.card-title{font-size:18px;font-weight:600;margin-bottom:4px}
+section{margin-bottom:28px}
+h2{font-size:17px;font-weight:700;color:#ea580c;text-transform:uppercase;
+   letter-spacing:.04em;margin-bottom:12px;padding-bottom:6px;
+   border-bottom:2px solid #fde8d8}
+ul.ingredients{list-style:none}
+ul.ingredients li{padding:10px 0;border-bottom:1px solid #f0ece5}
+ul.ingredients li:last-child{border-bottom:none}
+ul.ingredients label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+ul.ingredients input[type=checkbox]{width:20px;height:20px;margin-top:2px;
+    flex-shrink:0;accent-color:#ea580c;cursor:pointer}
+ul.ingredients input:checked+span{text-decoration:line-through;color:#aaa}
+ol.instructions{padding-left:0;list-style:none;counter-reset:step}
+ol.instructions li{counter-increment:step;display:flex;gap:14px;
+                   padding:14px 0;border-bottom:1px solid #f0ece5}
+ol.instructions li:last-child{border-bottom:none}
+ol.instructions li::before{content:counter(step);
+    background:#ea580c;color:#fff;border-radius:50%;
+    width:28px;height:28px;flex-shrink:0;display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:13px;
+    margin-top:2px}
+ol.instructions li span{flex:1}
+ol.instructions li.done span{text-decoration:line-through;color:#aaa}
+.notes{background:#fffbf0;border-left:3px solid #f59e0b;
+       padding:12px 14px;border-radius:0 8px 8px 0;
+       font-size:15px;color:#555;white-space:pre-wrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tag{background:#fde8d8;color:#ea580c;border-radius:20px;
+     padding:4px 12px;font-size:13px;font-weight:500}
+  </style>
+  <script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('ol.instructions li').forEach(function(li){
+    li.addEventListener('click',function(){li.classList.toggle('done')});
+  });
+});
+  </script>
+</head>
+<body><main>
+<a class='site-title'>🍳 Kitchen Clanker</a>
+<div class='recipe-list'><a class='card' href='recipe-cef7b1a4-6159-48d7-b511-712cf305e0e9.html'><div class='card-title'>Copy of Creamy Coconut Noodle Soup</div><p class='meta'>Easy  ·  Prep: 15 minutes  ·  Cook: 30 minutes  ·  Serves: 2  ·  ~450 cal</p></a><a class='card' href='recipe-7523fd83-1e50-4b94-b4b6-55ae35b88ce8.html'><div class='card-title'>Tofu Scaloppine al Burro e Aglio con Riso Profumato</div></a><a class='card' href='recipe-0a4aa390-1016-40f5-93b8-e2f18c097143.html'><div class='card-title'>Garlic Butter Soy Tofu with Jasmine Rice</div></a></div></main></body></html>
