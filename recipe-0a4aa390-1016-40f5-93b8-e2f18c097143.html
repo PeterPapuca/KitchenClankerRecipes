@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta property="og:title" content="Garlic Butter Soy Tofu with Jasmine Rice">
+  <meta property="og:type" content="article">
   <title>Garlic Butter Soy Tofu with Jasmine Rice</title>
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -10,19 +12,33 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
      background:#faf8f5;color:#1a1a1a;font-size:16px;line-height:1.6}
 main{max-width:680px;margin:0 auto;padding:16px}
 a{color:inherit;text-decoration:none}
-.site-title{display:block;font-size:22px;font-weight:700;margin-bottom:20px;color:#ea580c}
+.site-title{font-size:22px;font-weight:700;margin-bottom:20px;color:#ea580c}
 .back{display:inline-block;color:#ea580c;font-weight:600;margin-bottom:12px;font-size:15px}
 h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
 .meta{color:#666;font-size:14px;margin-bottom:4px}
 .nutrition{color:#888;font-size:13px;margin-bottom:16px}
 .fav{color:#f59e0b}
 .empty{color:#888;text-align:center;padding:48px 0}
+.card-date{font-size:12px;color:#aaa;margin-top:4px}
+.controls{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.search-bar{width:100%;padding:10px 14px;border:1px solid #ece8e0;border-radius:10px;
+            font-size:16px;background:#fff;color:#1a1a1a;outline:none}
+.search-bar:focus{border-color:#ea580c;box-shadow:0 0 0 2px rgba(234,88,12,.15)}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-btn{padding:5px 14px;border:1px solid #ece8e0;border-radius:20px;
+            background:#fff;color:#555;font-size:13px;font-weight:500;cursor:pointer;
+            transition:background .15s,color .15s,border-color .15s}
+.filter-btn:hover{background:#fdf5ee;border-color:#ea580c;color:#ea580c}
+.filter-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.recipe-count{font-size:13px;color:#aaa;margin-left:auto;align-self:center}
 .recipe-list{display:flex;flex-direction:column;gap:10px}
 .card{background:#fff;border-radius:12px;padding:16px 18px;
       box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #ece8e0;
       display:block;transition:background .15s}
 .card:active,.card:hover{background:#fdf5ee}
 .card-title{font-size:18px;font-weight:600;margin-bottom:4px}
+.no-results{color:#aaa;text-align:center;padding:32px 0;font-size:15px;display:none}
 section{margin-bottom:28px}
 h2{font-size:17px;font-weight:700;color:#ea580c;text-transform:uppercase;
    letter-spacing:.04em;margin-bottom:12px;padding-bottom:6px;
@@ -36,7 +52,7 @@ ul.ingredients input[type=checkbox]{width:20px;height:20px;margin-top:2px;
 ul.ingredients input:checked+span{text-decoration:line-through;color:#aaa}
 ol.instructions{padding-left:0;list-style:none;counter-reset:step}
 ol.instructions li{counter-increment:step;display:flex;gap:14px;
-                   padding:14px 0;border-bottom:1px solid #f0ece5}
+                   padding:14px 0;border-bottom:1px solid #f0ece5;cursor:pointer}
 ol.instructions li:last-child{border-bottom:none}
 ol.instructions li::before{content:counter(step);
     background:#ea580c;color:#fff;border-radius:50%;
@@ -45,21 +61,64 @@ ol.instructions li::before{content:counter(step);
     margin-top:2px}
 ol.instructions li span{flex:1}
 ol.instructions li.done span{text-decoration:line-through;color:#aaa}
+ol.instructions li.done::before{background:#aaa}
 .notes{background:#fffbf0;border-left:3px solid #f59e0b;
        padding:12px 14px;border-radius:0 8px 8px 0;
        font-size:15px;color:#555;white-space:pre-wrap}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
 .tag{background:#fde8d8;color:#ea580c;border-radius:20px;
      padding:4px 12px;font-size:13px;font-weight:500}
+@media(prefers-color-scheme:dark){
+  body{background:#1c1b1a;color:#f0ede8}
+  .search-bar{background:#2a2826;border-color:#3a3834;color:#f0ede8}
+  .search-bar:focus{border-color:#ea580c}
+  .filter-btn{background:#2a2826;border-color:#3a3834;color:#bbb}
+  .filter-btn:hover{background:#3a3028;border-color:#ea580c;color:#ea580c}
+  .filter-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+  .card{background:#252320;border-color:#3a3834;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .card:hover,.card:active{background:#2f2c28}
+  .meta,.nutrition{color:#999}
+  .card-date{color:#666}
+  .empty,.no-results{color:#666}
+  ul.ingredients li{border-bottom-color:#2e2c28}
+  ol.instructions li{border-bottom-color:#2e2c28}
+  h2{border-bottom-color:#3a1a00}
+  .notes{background:#221f00;border-color:#f59e0b;color:#ccc}
+  .tag{background:#3a1a00}
+  .recipe-count{color:#555}
+}
+@media print{
+  .controls,.back{display:none}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  ul.ingredients input[type=checkbox]{display:none}
+  ul.ingredients label{gap:0}
+  h2{color:#000;border-bottom-color:#ddd}
+  .tag{background:#eee;color:#000}
+}
   </style>
   <script>
-document.addEventListener('DOMContentLoaded',function(){
-  document.querySelectorAll('ol.instructions li').forEach(function(li){
-    li.addEventListener('click',function(){li.classList.toggle('done')});
+(function(){
+  var id='0a4aa390-1016-40f5-93b8-e2f18c097143';
+  function load(){try{return JSON.parse(localStorage.getItem('kc_'+id)||'{}');}catch(e){return{};}}
+  function save(s){try{localStorage.setItem('kc_'+id,JSON.stringify(s));}catch(e){}}
+  document.addEventListener('DOMContentLoaded',function(){
+    var state=load();
+    document.querySelectorAll('ul.ingredients input[type=checkbox]').forEach(function(cb,i){
+      if(state.ing&&state.ing[i])cb.checked=true;
+      cb.addEventListener('change',function(){var s=load();if(!s.ing)s.ing={};s.ing[i]=cb.checked;save(s);});
+    });
+    document.querySelectorAll('ol.instructions li').forEach(function(li,i){
+      if(state.steps&&state.steps[i])li.classList.add('done');
+      li.addEventListener('click',function(){
+        li.classList.toggle('done');
+        var s=load();if(!s.steps)s.steps={};s.steps[i]=li.classList.contains('done');save(s);
+      });
+    });
   });
-});
+})();
   </script>
 </head>
 <body><main>
-<a class='back' href='index.html'>← All Recipes</a><h1>Garlic Butter Soy Tofu with Jasmine Rice</h1>
-<section><h2>Ingredients</h2><ul class='ingredients'><li><label><input type='checkbox'><span>1 cup uncooked jasmine rice</span></label></li><li><label><input type='checkbox'><span>1.5 cups water (for rice)</span></label></li><li><label><input type='checkbox'><span>1 block (approx. 14-16 oz) extra-firm tofu</span></label></li><li><label><input type='checkbox'><span>4 cloves garlic, minced</span></label></li><li><label><input type='checkbox'><span>3 tablespoons unsalted butter, divided</span></label></li><li><label><input type='checkbox'><span>4 tablespoons soy sauce</span></label></li><li><label><input type='checkbox'><span>2 green onions, thinly sliced</span></label></li></ul></section><section><h2>Instructions</h2><ol class='instructions'><li><span>Rinse 1 cup jasmine rice thoroughly under cold water until water runs clear. Combine rice with 1.5 cups water in a medium saucepan. Bring to a boil, then reduce heat to low, cover, and simmer for 15 minutes. Remove from heat and let sit, covered, for another 10 minutes before fluffing with a fork.</span></li><li><span>While rice cooks, press excess water from the block of tofu for at least 15-20 minutes. Cut the pressed tofu into 1-inch cubes.</span></li><li><span>Heat 1 tablespoon of butter in a large non-stick skillet over medium-high heat. Add the tofu cubes in a single layer and cook for 5-7 minutes, flipping occasionally, until golden brown and crispy on all sides. Remove tofu from the skillet and set aside.</span></li><li><span>Reduce heat to medium. Add the remaining 2 tablespoons of butter to the same skillet. Once melted, add the minced garlic and sauté for 1 minute until fragrant, being careful not to burn it.</span></li><li><span>Pour in the soy sauce and stir well, bringing the sauce to a gentle simmer for about 30 seconds.</span></li><li><span>Return the crispy tofu to the skillet and gently toss to coat all the pieces evenly with the garlic butter soy sauce.</span></li><li><span>Serve the coated tofu immediately over the fluffy jasmine rice. Garnish generously with thinly sliced green onions.</span></li></ol></section></main></body></html>
+<a class="back" href="index.html">← All Recipes</a><h1>Garlic Butter Soy Tofu with Jasmine Rice</h1>
+<section><h2>Ingredients</h2><ul class="ingredients"><li><label><input type="checkbox"><span>1 cup uncooked jasmine rice</span></label></li><li><label><input type="checkbox"><span>1.5 cups water (for rice)</span></label></li><li><label><input type="checkbox"><span>1 block (approx. 14-16 oz) extra-firm tofu</span></label></li><li><label><input type="checkbox"><span>4 cloves garlic, minced</span></label></li><li><label><input type="checkbox"><span>3 tablespoons unsalted butter, divided</span></label></li><li><label><input type="checkbox"><span>4 tablespoons soy sauce</span></label></li><li><label><input type="checkbox"><span>2 green onions, thinly sliced</span></label></li></ul></section><section><h2>Instructions</h2><ol class="instructions"><li><span>Rinse 1 cup jasmine rice thoroughly under cold water until water runs clear. Combine rice with 1.5 cups water in a medium saucepan. Bring to a boil, then reduce heat to low, cover, and simmer for 15 minutes. Remove from heat and let sit, covered, for another 10 minutes before fluffing with a fork.</span></li><li><span>While rice cooks, press excess water from the block of tofu for at least 15-20 minutes. Cut the pressed tofu into 1-inch cubes.</span></li><li><span>Heat 1 tablespoon of butter in a large non-stick skillet over medium-high heat. Add the tofu cubes in a single layer and cook for 5-7 minutes, flipping occasionally, until golden brown and crispy on all sides. Remove tofu from the skillet and set aside.</span></li><li><span>Reduce heat to medium. Add the remaining 2 tablespoons of butter to the same skillet. Once melted, add the minced garlic and sauté for 1 minute until fragrant, being careful not to burn it.</span></li><li><span>Pour in the soy sauce and stir well, bringing the sauce to a gentle simmer for about 30 seconds.</span></li><li><span>Return the crispy tofu to the skillet and gently toss to coat all the pieces evenly with the garlic butter soy sauce.</span></li><li><span>Serve the coated tofu immediately over the fluffy jasmine rice. Garnish generously with thinly sliced green onions.</span></li></ol></section></main></body></html>
