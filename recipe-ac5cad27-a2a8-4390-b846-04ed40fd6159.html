@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ea580c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B3%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="Spicy Ginger-Garlic Tofu and Potato Stir-Fry">
+  <meta property="og:type" content="article">
+  <meta name="description" content="Easy · 40 min total · 12 ingredients">
+  <meta property="og:description" content="Easy · 40 min total · 12 ingredients">
+  <title>Spicy Ginger-Garlic Tofu and Potato Stir-Fry</title>
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+     background:#faf8f5;color:#1a1a1a;font-size:16px;line-height:1.6}
+main{max-width:680px;margin:0 auto;padding:16px}
+a{color:inherit;text-decoration:none}
+.site-title{font-size:22px;font-weight:700;margin-bottom:20px;color:#ea580c}
+.back{display:inline-block;color:#ea580c;font-weight:600;margin-bottom:12px;font-size:15px}
+.recipe-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.recipe-header h1{flex:1;margin-bottom:0}
+h1{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.meta{color:#666;font-size:14px;margin-bottom:4px}
+.nutrition{color:#888;font-size:13px;margin-bottom:12px}
+.fav{color:#f59e0b}
+.empty{color:#888;text-align:center;padding:48px 0}
+.share-btn{padding:6px 14px;border:1px solid #ece8e0;border-radius:20px;
+           background:#fff;color:#555;font-size:13px;font-weight:500;cursor:pointer;
+           transition:background .15s,color .15s,border-color .15s;flex-shrink:0;margin-top:4px}
+.share-btn:hover{background:#fdf5ee;border-color:#ea580c;color:#ea580c}
+.jump-link{display:inline-block;color:#ea580c;font-size:13px;margin-bottom:16px;
+           font-weight:500;opacity:.75}
+.jump-link:hover{opacity:1;text-decoration:underline}
+.step-progress{font-size:13px;color:#888;margin-bottom:10px;font-weight:500;transition:color .3s}
+.step-progress.all-done{color:#22c55e}
+.controls{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.search-bar{width:100%;padding:10px 14px;border:1px solid #ece8e0;border-radius:10px;
+            font-size:16px;background:#fff;color:#1a1a1a;outline:none}
+.search-bar:focus{border-color:#ea580c;box-shadow:0 0 0 2px rgba(234,88,12,.15)}
+.filter-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.filter-btn{padding:5px 14px;border:1px solid #ece8e0;border-radius:20px;
+            background:#fff;color:#555;font-size:13px;font-weight:500;cursor:pointer;
+            transition:background .15s,color .15s,border-color .15s}
+.filter-btn:hover{background:#fdf5ee;border-color:#ea580c;color:#ea580c}
+.filter-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.recipe-count{font-size:13px;color:#aaa;margin-left:auto;align-self:center}
+.recipe-list{display:flex;flex-direction:column;gap:10px}
+.card{background:#fff;border-radius:12px;padding:16px 18px;
+      box-shadow:0 1px 4px rgba(0,0,0,.08);border:1px solid #ece8e0;
+      display:block;transition:background .15s}
+.card:active,.card:hover{background:#fdf5ee}
+.card-title{font-size:18px;font-weight:600;margin-bottom:4px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;
+             margin-top:8px;gap:8px;flex-wrap:wrap}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.card-tag{background:#fde8d8;color:#ea580c;border-radius:12px;
+          padding:2px 8px;font-size:12px;font-weight:500}
+.card-tag-more{background:#f0ece5;color:#999}
+.card-meta-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.card-rating{color:#f59e0b;font-size:13px;letter-spacing:1px}
+.card-date{font-size:12px;color:#aaa}
+.no-results{color:#aaa;text-align:center;padding:32px 0;font-size:15px;display:none}
+section{margin-bottom:28px}
+h2{font-size:17px;font-weight:700;color:#ea580c;text-transform:uppercase;
+   letter-spacing:.04em;margin-bottom:12px;padding-bottom:6px;
+   border-bottom:2px solid #fde8d8}
+ul.ingredients{list-style:none}
+ul.ingredients li{padding:10px 0;border-bottom:1px solid #f0ece5}
+ul.ingredients li:last-child{border-bottom:none}
+ul.ingredients label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+ul.ingredients input[type=checkbox]{width:20px;height:20px;margin-top:2px;
+    flex-shrink:0;accent-color:#ea580c;cursor:pointer}
+ul.ingredients input:checked+span{text-decoration:line-through;color:#aaa}
+ol.instructions{padding-left:0;list-style:none;counter-reset:step}
+ol.instructions li{counter-increment:step;display:flex;gap:14px;
+                   padding:14px 0;border-bottom:1px solid #f0ece5;cursor:pointer}
+ol.instructions li:last-child{border-bottom:none}
+ol.instructions li::before{content:counter(step);
+    background:#ea580c;color:#fff;border-radius:50%;
+    width:28px;height:28px;flex-shrink:0;display:flex;
+    align-items:center;justify-content:center;font-weight:700;font-size:13px;
+    margin-top:2px;transition:background .2s}
+ol.instructions li span{flex:1}
+ol.instructions li.done span{text-decoration:line-through;color:#aaa}
+ol.instructions li.done::before{background:#bbb}
+.notes{background:#fffbf0;border-left:3px solid #f59e0b;
+       padding:12px 14px;border-radius:0 8px 8px 0;
+       font-size:15px;color:#555;white-space:pre-wrap}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.tag{background:#fde8d8;color:#ea580c;border-radius:20px;
+     padding:4px 12px;font-size:13px;font-weight:500}
+@media(prefers-color-scheme:dark){
+  body{background:#1c1b1a;color:#f0ede8}
+  .search-bar{background:#2a2826;border-color:#3a3834;color:#f0ede8}
+  .search-bar:focus{border-color:#ea580c}
+  .filter-btn{background:#2a2826;border-color:#3a3834;color:#bbb}
+  .filter-btn:hover{background:#3a3028;border-color:#ea580c;color:#ea580c}
+  .filter-btn.active{background:#ea580c;color:#fff;border-color:#ea580c}
+  .card{background:#252320;border-color:#3a3834;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .card:hover,.card:active{background:#2f2c28}
+  .meta,.nutrition{color:#999}
+  .card-tag{background:#3a1a00}
+  .card-tag-more{background:#2e2c28;color:#666}
+  .card-date{color:#666}
+  .empty,.no-results{color:#666}
+  .share-btn{background:#2a2826;border-color:#3a3834;color:#bbb}
+  .share-btn:hover{background:#3a3028;border-color:#ea580c;color:#ea580c}
+  .step-progress{color:#666}
+  ul.ingredients li{border-bottom-color:#2e2c28}
+  ol.instructions li{border-bottom-color:#2e2c28}
+  h2{border-bottom-color:#3a1a00}
+  .notes{background:#221f00;border-color:#f59e0b;color:#ccc}
+  .tag{background:#3a1a00}
+  .recipe-count{color:#555}
+}
+@media print{
+  .controls,.back,.share-btn,.jump-link,.step-progress{display:none}
+  body{background:#fff;color:#000}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  ul.ingredients input[type=checkbox]{display:none}
+  ul.ingredients label{gap:0}
+  h2{color:#000;border-bottom-color:#ddd}
+  .tag,.card-tag{background:#eee;color:#000}
+}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org/","@type":"Recipe","name":"Spicy Ginger-Garlic Tofu and Potato Stir-Fry","prepTime":"PT15M","cookTime":"PT25M","totalTime":"PT40M","recipeYield":"1 serving","recipeIngredient":["200g firm or extra-firm tofu, pressed and cubed into 1/2 inch pieces","1 medium potato (approx. 170g), peeled and cubed into 1/2 inch pieces","1.5 tablespoons vegetable oil, divided","2 cloves garlic, minced","1 inch fresh ginger, grated","1 tablespoon soy sauce (or tamari for gluten-free)","1 teaspoon rice vinegar","1 teaspoon sesame oil","1/2 teaspoon chili flakes (optional, for heat)","1/4 cup water or vegetable broth","1 teaspoon cornstarch, mixed with 1 tablespoon cold water (for slurry)","1 green onion, sliced (for garnish, optional)"],"recipeInstructions":[{"@type":"HowToStep","text":"Press the tofu for at least 15 minutes to remove excess water, then cut into 1/2-inch cubes."},{"@type":"HowToStep","text":"Heat 1 tablespoon of vegetable oil in a large non-stick pan or wok over medium-high heat."},{"@type":"HowToStep","text":"Add the cubed potatoes to the pan and cook, stirring occasionally, for 8-10 minutes until lightly browned and tender. Remove from the pan and set aside."},{"@type":"HowToStep","text":"Add the remaining 1/2 tablespoon of vegetable oil to the same pan. Add the tofu cubes and cook, turning occasionally, until golden brown and crispy on all sides, about 8-10 minutes. Remove from the pan and set aside with the potatoes."},{"@type":"HowToStep","text":"Reduce heat to medium. Add the minced garlic and grated ginger to the pan and stir-fry for 30 seconds until fragrant."},{"@type":"HowToStep","text":"In a small bowl, whisk together the soy sauce, rice vinegar, sesame oil, chili flakes (if using), and water or vegetable broth."},{"@type":"HowToStep","text":"Pour the sauce mixture into the pan with the aromatics. Bring to a simmer."},{"@type":"HowToStep","text":"Add the cooked potatoes and tofu back into the pan. Stir gently to coat everything evenly with the sauce."},{"@type":"HowToStep","text":"Give the cornstarch slurry a quick stir and then add it to the pan. Cook for another 1-2 minutes, stirring constantly, until the sauce thickens and coats the tofu and potatoes."},{"@type":"HowToStep","text":"Serve immediately, garnished with sliced green onions if desired."}],"nutrition":{"@type":"NutritionInformation","calories":"450","proteinContent":"25g","carbohydrateContent":"45g","fatContent":"25g"}}</script>
+  <script>
+(function(){
+  var id='ac5cad27-a2a8-4390-b846-04ed40fd6159';
+  function load(){try{return JSON.parse(localStorage.getItem('kc_'+id)||'{}');}catch(e){return{};}}
+  function save(s){try{localStorage.setItem('kc_'+id,JSON.stringify(s));}catch(e){}}
+  document.addEventListener('DOMContentLoaded',function(){
+    var state=load();
+    var steps=Array.from(document.querySelectorAll('ol.instructions li'));
+    var progressEl=document.getElementById('stepProgress');
+    function updateProgress(){
+      if(!progressEl||!steps.length)return;
+      var done=steps.filter(function(l){return l.classList.contains('done');}).length;
+      progressEl.textContent=done+' / '+steps.length+' step'+(steps.length===1?'':'s')+' done';
+      progressEl.classList.toggle('all-done',done===steps.length);
+    }
+    document.querySelectorAll('ul.ingredients input[type=checkbox]').forEach(function(cb,i){
+      if(state.ing&&state.ing[i])cb.checked=true;
+      cb.addEventListener('change',function(){var s=load();if(!s.ing)s.ing={};s.ing[i]=cb.checked;save(s);});
+    });
+    steps.forEach(function(li,i){
+      if(state.steps&&state.steps[i])li.classList.add('done');
+      li.addEventListener('click',function(){
+        li.classList.toggle('done');
+        var s=load();if(!s.steps)s.steps={};s.steps[i]=li.classList.contains('done');save(s);
+        updateProgress();
+      });
+    });
+    updateProgress();
+    var shareBtn=document.getElementById('shareBtn');
+    if(shareBtn){
+      shareBtn.addEventListener('click',function(){
+        if(navigator.share){
+          navigator.share({title:document.title,url:location.href}).catch(function(){});
+        }else if(navigator.clipboard){
+          navigator.clipboard.writeText(location.href).then(function(){
+            var orig=shareBtn.textContent;
+            shareBtn.textContent='✓ Copied';
+            setTimeout(function(){shareBtn.textContent=orig;},2000);
+          }).catch(function(){});
+        }
+      });
+    }
+  });
+})();
+  </script>
+</head>
+<body><main>
+<a class="back" href="index.html">← All Recipes</a><div class="recipe-header"><h1>Spicy Ginger-Garlic Tofu and Potato Stir-Fry</h1><button class="share-btn" id="shareBtn">↗ Share</button></div>
+<p class="meta">Easy  ·  Prep: 15 minutes  ·  Cook: 25 minutes  ·  Serves: 1  ·  ~450 cal</p><p class="nutrition">Protein: 25g  ·  Carbs: 45g  ·  Fat: 25g</p><a class="jump-link" href="#instructions">↓ Jump to instructions</a><section><h2>Ingredients</h2><ul class="ingredients"><li><label><input type="checkbox"><span>200g firm or extra-firm tofu, pressed and cubed into 1/2 inch pieces</span></label></li><li><label><input type="checkbox"><span>1 medium potato (approx. 170g), peeled and cubed into 1/2 inch pieces</span></label></li><li><label><input type="checkbox"><span>1.5 tablespoons vegetable oil, divided</span></label></li><li><label><input type="checkbox"><span>2 cloves garlic, minced</span></label></li><li><label><input type="checkbox"><span>1 inch fresh ginger, grated</span></label></li><li><label><input type="checkbox"><span>1 tablespoon soy sauce (or tamari for gluten-free)</span></label></li><li><label><input type="checkbox"><span>1 teaspoon rice vinegar</span></label></li><li><label><input type="checkbox"><span>1 teaspoon sesame oil</span></label></li><li><label><input type="checkbox"><span>1/2 teaspoon chili flakes (optional, for heat)</span></label></li><li><label><input type="checkbox"><span>1/4 cup water or vegetable broth</span></label></li><li><label><input type="checkbox"><span>1 teaspoon cornstarch, mixed with 1 tablespoon cold water (for slurry)</span></label></li><li><label><input type="checkbox"><span>1 green onion, sliced (for garnish, optional)</span></label></li></ul></section><section id="instructions"><h2>Instructions</h2><div class="step-progress" id="stepProgress">0 / 10 steps done</div><ol class="instructions"><li><span>Press the tofu for at least 15 minutes to remove excess water, then cut into 1/2-inch cubes.</span></li><li><span>Heat 1 tablespoon of vegetable oil in a large non-stick pan or wok over medium-high heat.</span></li><li><span>Add the cubed potatoes to the pan and cook, stirring occasionally, for 8-10 minutes until lightly browned and tender. Remove from the pan and set aside.</span></li><li><span>Add the remaining 1/2 tablespoon of vegetable oil to the same pan. Add the tofu cubes and cook, turning occasionally, until golden brown and crispy on all sides, about 8-10 minutes. Remove from the pan and set aside with the potatoes.</span></li><li><span>Reduce heat to medium. Add the minced garlic and grated ginger to the pan and stir-fry for 30 seconds until fragrant.</span></li><li><span>In a small bowl, whisk together the soy sauce, rice vinegar, sesame oil, chili flakes (if using), and water or vegetable broth.</span></li><li><span>Pour the sauce mixture into the pan with the aromatics. Bring to a simmer.</span></li><li><span>Add the cooked potatoes and tofu back into the pan. Stir gently to coat everything evenly with the sauce.</span></li><li><span>Give the cornstarch slurry a quick stir and then add it to the pan. Cook for another 1-2 minutes, stirring constantly, until the sauce thickens and coats the tofu and potatoes.</span></li><li><span>Serve immediately, garnished with sliced green onions if desired.</span></li></ol></section></main></body></html>
